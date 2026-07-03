@@ -1,0 +1,109 @@
+import type { Metadata } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const siteUrl = "https://menezesstudio.com.br";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Menezes Studio — Tecnologia que resolve problemas e impulsiona empresas",
+    template: "%s | Menezes Studio",
+  },
+  description:
+    "Desenvolvemos sites, sistemas, CRMs e automações personalizados para tornar sua empresa mais eficiente, profissional e preparada para crescer.",
+  keywords: [
+    "desenvolvimento de sites",
+    "sistemas web",
+    "CRM personalizado",
+    "automações",
+    "landing pages",
+    "dashboards",
+    "inteligência artificial",
+    "Menezes Studio",
+  ],
+  authors: [{ name: "Menezes Studio" }],
+  creator: "Menezes Studio",
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: siteUrl,
+    siteName: "Menezes Studio",
+    title: "Menezes Studio — Tecnologia que resolve problemas e impulsiona empresas",
+    description:
+      "Sites, sistemas, CRMs e automações personalizados para tornar sua empresa mais eficiente, profissional e preparada para crescer.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Menezes Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Menezes Studio — Tecnologia que resolve problemas e impulsiona empresas",
+    description:
+      "Sites, sistemas, CRMs e automações personalizados para empresas que querem crescer.",
+    images: ["/og-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+    },
+  },
+  alternates: {
+    canonical: siteUrl,
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Menezes Studio",
+  url: siteUrl,
+  description:
+    "Empresa de tecnologia especializada em sites, sistemas web, CRMs, dashboards, automações e inteligência artificial.",
+  sameAs: ["https://instagram.com/menezesstudio"],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: "contato@menezesstudio.com.br",
+    availableLanguage: ["Portuguese"],
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="pt-BR" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="bg-ink font-sans text-white antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+        {children}
+      </body>
+    </html>
+  );
+}
